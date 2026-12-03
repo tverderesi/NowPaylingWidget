@@ -2,7 +2,7 @@
 
 ## Build from source on your Mac
 
-Requires macOS 15.4 or newer and Xcode. Open the checked-in `NowPlayingWidget.xcodeproj` and follow the [local signing and installation steps](README.md#build--no-paid-apple-developer-membership-required). The project already includes a Swift package lockfile. XcodeGen is needed only to regenerate the project from `project.yml`, not to open a fresh checkout.
+Requires macOS 15.4 or newer and Xcode. Open the checked-in `NowPlayingWidget.xcodeproj` and follow the [local signing and installation steps](README.md#install-from-source--no-paid-apple-developer-membership-required). The project already includes a Swift package lockfile. XcodeGen is needed only to regenerate the project from `project.yml`, not to open a fresh checkout.
 
 This is a WidgetKit widget plus a helper, not a standalone menu bar app. Start the helper using Xcode, add **Now Playing** from the widget gallery, then start playback. Local signing is not a substitute for signing a download for other users. No gatekeeper or system security settings need changing for the documented source build.
 
