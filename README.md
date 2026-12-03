@@ -20,19 +20,14 @@ WidgetKit extensions are intentionally constrained and are not a good place to k
 
 For macOS 15.4+, direct third-party access to the private MediaRemote framework stopped working. This project uses `ejbills/mediaremote-adapter`, a Swift Package wrapper around the maintained MediaRemote adapter approach.
 
-## Build — no paid Apple Developer membership required
+## Install from source — no paid Apple Developer membership required
 
 Requirements:
 
 - macOS 15.4+
 - Xcode
-- XcodeGen (`brew install xcodegen`)
 
-Then:
-
-```sh
-./setup.sh
-```
+Clone the repository and open the checked-in `NowPlayingWidget.xcodeproj`. If you change `project.yml` and need to regenerate the project, install XcodeGen (`brew install xcodegen`) and run `./setup.sh`.
 
 In Xcode:
 
@@ -42,7 +37,7 @@ In Xcode:
 4. Add **Now Playing** from macOS's widget gallery.
 5. Start a track in any compatible media player.
 
-There is **no App Group to configure** and no paid capability to register.
+There is **no App Group to configure** and no paid capability to register. This local build is not a notarized download. See the [release checklist](RELEASING.md) for what CI verifies and what a downloadable release still needs.
 
 ## Important limitations
 
