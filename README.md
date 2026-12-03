@@ -22,7 +22,7 @@ For macOS 15.4+, direct third-party access to the private MediaRemote framework 
 
 ## Downloads
 
-See [GitHub Releases](https://github.com/tverderesi/NowPlayingWidget/releases) for existing Apple silicon and Intel downloads. If macOS does not accept a download, use the local Xcode build below rather than disabling system security checks. The release page labels the downloads by architecture and GitHub provides SHA-256 digests in the asset list.
+The existing [v1.0.9 release](https://github.com/tverderesi/NowPlayingWidget/releases/tag/v1.0.9) has experimental Apple silicon and Intel downloads with SHA-256 digests in its asset list. Those builds are ad hoc signed, not Developer ID signed or notarized. The local Xcode build below is the recommended install path; do not disable Gatekeeper to run a download.
 
 ## Install from source — no paid Apple Developer membership required
 
