@@ -32,3 +32,26 @@ jobs:
             -disableAutomaticPackageResolution \
             CODE_SIGNING_ALLOWED=NO \
             test
+      - name: Verify the Release app bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          derived="$RUNNER_TEMP/now-playing-release"
+          xcodebuild \
+            -project NowPlayingWidget.xcodeproj \
+            -scheme NowPlayingWidget \
+            -configuration Release \
+            -destination 'platform=macOS' \
+            -derivedDataPath "$derived" \
+            -onlyUsePackageVersionsFromResolvedFile \
+            -disableAutomaticPackageResolution \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+          app="$derived/Build/Products/Release/NowPlayingWidget.app"
+          plugin="$app/Contents/PlugIns/NowPlayingWidgetWidget.appex"
+          test -x "$app/Contents/MacOS/NowPlayingWidget"
+          test -x "$plugin/Contents/MacOS/NowPlayingWidgetWidget"
+          test "$(plutil -extract NSExtension.NSExtensionPointIdentifier raw "$plugin/Contents/Info.plist")" = com.apple.widgetkit-extension
+          test "$(plutil -extract CFBundleShortVersionString raw "$app/Contents/Info.plist")" = "$(plutil -extract CFBundleShortVersionString raw "$plugin/Contents/Info.plist")"
+          test "$(plutil -extract CFBundleVersion raw "$app/Contents/Info.plist")" = "$(plutil -extract CFBundleVersion raw "$plugin/Contents/Info.plist")"
