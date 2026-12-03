@@ -20,6 +20,10 @@ WidgetKit extensions are intentionally constrained and are not a good place to k
 
 For macOS 15.4+, direct third-party access to the private MediaRemote framework stopped working. This project uses `ejbills/mediaremote-adapter`, a Swift Package wrapper around the maintained MediaRemote adapter approach.
 
+## Downloads
+
+See [GitHub Releases](https://github.com/tverderesi/NowPlayingWidget/releases) for existing Apple silicon and Intel downloads. If macOS does not accept a download, use the local Xcode build below rather than disabling system security checks. The release page labels the downloads by architecture and GitHub provides SHA-256 digests in the asset list.
+
 ## Install from source — no paid Apple Developer membership required
 
 Requirements:
